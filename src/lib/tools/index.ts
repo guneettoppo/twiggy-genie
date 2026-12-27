@@ -102,7 +102,7 @@ export const TOOLS: ToolDef[] = [
     name: "place_order",
     title: "Place order",
     description:
-      "Place the order using the confirmationId from preview_order. Fails without a valid, unexpired confirmation id for this user, fails if the cart changed after the preview, and fails above ₹2,000 unless acknowledgeHighValue is true after the user confirms the amount.",
+      "Place the order using the confirmationId from preview_order. Fails without a valid, unexpired confirmation id for this user and if the cart changed after the preview. In Genie and the web checkout, an order above ₹2,000 also requires acknowledgeHighValue=true after the user confirms the amount.",
     input: S.placeOrderInput,
     output: S.orderOutput,
     mcp: true,

@@ -80,7 +80,7 @@ export const searchRestaurantsInput = z.object({
   spiceMax: z.number().int().min(0).max(5).optional().describe("Maximum spice level, 0-5."),
   sort: z.enum(["relevance", "rating", "eta", "price"]).optional().describe("Sort order for restaurants."),
   includeClosed: z.boolean().optional().describe("Include closed restaurants (they still cannot take orders)."),
-  limit: z.number().int().min(1).max(10).optional().describe("Number of restaurants to return (default 5)."),
+  limit: z.number().int().min(1).max(50).optional().describe("Number of restaurants to return (default 5)."),
 });
 
 export const searchRestaurantsOutput = z.looseObject({

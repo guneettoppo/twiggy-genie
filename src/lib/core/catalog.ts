@@ -105,7 +105,7 @@ export interface SearchResult {
 
 export async function searchRestaurants(profile: Profile, params: SearchParams = {}): Promise<SearchResult> {
   const city = cityOrDefault(params.city ?? profile.city);
-  const limit = Math.max(1, Math.min(20, params.limit ?? 5));
+  const limit = Math.max(1, Math.min(50, params.limit ?? 5));
   const perRestaurant = Math.max(1, Math.min(12, params.dishesPerRestaurant ?? 6));
   const diet: Diet = params.diet ?? profile.diet;
   const allergens = params.allergens ?? profile.allergens;

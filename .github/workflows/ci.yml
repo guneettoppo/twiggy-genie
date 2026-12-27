@@ -22,3 +22,12 @@ jobs:
       - run: npm test
       - run: npm run db:seed
       - run: npm run build
+      - name: start server
+        run: |
+          npm start > server.log 2>&1 &
+          for i in $(seq 1 40); do
+            curl -sf http://localhost:3100/api/health && break
+            sleep 1
+          done
+      - run: npm run smoke
+      - run: npm run verify

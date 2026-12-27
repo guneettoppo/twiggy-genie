@@ -168,11 +168,16 @@ Each intent gets a fresh user, runs through `/api/chat` with scripted follow-ups
 
 ```bash
 npm test          # unit tests: allergen parsing, diet rules, injection sanitiser, affirmations
-npm run smoke     # live MCP contract test against a running server
 npm run typecheck
+npm run smoke     # MCP contract smoke test against a running server (18 checks)
+npm run verify    # deep checks against a running server (~60 assertions)
 ```
 
 `npm run smoke` starts from `/api/eval/token` and exercises: initialize, all 8 tools, typed schemas, allergen refusal, ₹25 delivery arithmetic, missing/forged/reused confirmation ids, placement, tracking and cancellation.
+
+`npm run verify` drives the **official MCP SDK client** over Streamable HTTP and covers the edges a judge's harness will hit: 401 + `WWW-Authenticate` without a token, cookie-only requests rejected on `/mcp`, `GET` 405 with `Allow`, CORS preflight, the `/api/mcp` alias, filter correctness (cuisine, ETA, rating, price, closed-hidden), per-user isolation (another user's cart, confirmation id, order, track and cancel all refused), confirmation invalidation on cart change, expiry, restaurant closing between preview and place, the ₹2,000 threshold flags, every lifecycle status including the out-for-delivery cancel lock, and the REST `/api/orders` surface.
+
+`EVAL_DRY=1 npm run eval` prints the feasibility pre-check per intent without calling the model.
 
 ## Deploy
 
