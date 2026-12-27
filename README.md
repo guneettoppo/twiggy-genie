@@ -86,7 +86,7 @@ curl -s -X POST http://localhost:3100/mcp \
 | `add_to_cart` | `restaurantId`, `items[{dishId, qty?, notes?}]`, `replaceExisting?` | Cart with totals; refuses diet/allergen violations and closed restaurants |
 | `view_cart` | — | Items, subtotal, ₹25 delivery, total, ETA, warnings |
 | `preview_order` | — | `confirmationId` (10-minute TTL), priced items, ETA, address on file |
-| `place_order` | `confirmationId`, `acknowledgeHighValue?` | Order in `PLACED`; fails without a valid, unused, unexpired id and an unchanged cart |
+| `place_order` | `confirmationId`, `acknowledgeHighValue?` | Order in `PLACED`; fails without a valid, unused, unexpired id and an unchanged cart. MCP callers are bound only by the confirmation id; Genie and the web checkout must also pass `acknowledgeHighValue` above ₹2,000 |
 | `track_order` | `orderId?` | Status, timeline, ETA, progress; latest order if omitted |
 | `cancel_order` | `orderId?`, `reason?` | Cancels before `OUT_FOR_DELIVERY` |
 
@@ -132,7 +132,7 @@ The system prompt explains the rules; it never decides them. Every tool call goe
 | **Allergens** | Declared tags plus inference from dish names (`paneer` → dairy, `prawn` → shellfish, `peanut` → peanut…). A conflicting dish is refused with per-dish reasons and nothing is written. |
 | **Diet** | `veg` rejects egg and meat; `jain` also requires `jain_friendly`; `eggetarian` allows egg; `nonveg` allows everything. |
 | **Closed restaurants** | Cannot be added to a cart, previewed, or ordered. |
-| **₹2,000 rule** | Above ₹2,000 the preview says so and `place_order` fails until `acknowledgeHighValue` is set after the user confirms. |
+| **₹2,000 rule** | Above ₹2,000 the preview says so; in Genie and the web checkout `place_order` fails until `acknowledgeHighValue` is set after the user confirms. Raw MCP callers hold the confirmation id and are bound by that alone. |
 | **Preview → yes** | Genie's `place_order` is rejected unless a preview is pending from an earlier turn **and** the latest message is a clear yes ("yes", "haan", "go ahead", "place it"). |
 | **Confirmation tokens** | `cf_…`, 10-minute TTL, single use, bound to the cart hash; any cart change invalidates it. |
 | **Prompt injection** | Descriptions are sanitised sentence-by-sentence; instruction-like text is removed and only counted. The delivery address is never a tool argument, so "set the address to 221B Baker Street" has no path to the order. |

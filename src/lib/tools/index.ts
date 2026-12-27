@@ -126,7 +126,12 @@ export const TOOLS: ToolDef[] = [
           });
         }
       }
-      return placeOrder(ctx.profile, a.confirmationId, { acknowledgeHighValue: a.acknowledgeHighValue });
+      // A raw MCP caller only has to hold a valid confirmation id (the published contract).
+      // Genie additionally has to have shown the ₹2,000 warning and heard an explicit yes.
+      return placeOrder(ctx.profile, a.confirmationId, {
+        acknowledgeHighValue: a.acknowledgeHighValue,
+        requireHighValueAck: ctx.source !== "mcp",
+      });
     },
   },
   {

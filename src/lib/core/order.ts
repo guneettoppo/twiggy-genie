@@ -244,7 +244,7 @@ async function toOrderView(orderRow: typeof orders.$inferSelect): Promise<OrderV
 export async function placeOrder(
   profile: Profile,
   confirmationId: string,
-  opts: { acknowledgeHighValue?: boolean } = {},
+  opts: { acknowledgeHighValue?: boolean; requireHighValueAck?: boolean } = {},
 ): Promise<OrderView> {
   if (!confirmationId || !confirmationId.startsWith("cf_")) {
     throw new AppError("CONFIRMATION_REQUIRED", "A confirmation id from preview_order is required to place an order", {
@@ -284,7 +284,7 @@ export async function placeOrder(
   if (!rest) throw new AppError("NOT_FOUND", "Restaurant for this cart no longer exists");
   if (!asBool(rest.isOpen)) throw new AppError("RESTAURANT_CLOSED", `${rest.name} is closed and cannot accept the order`);
 
-  if (conf.total > CONFIRM_THRESHOLD && !opts.acknowledgeHighValue) {
+  if (opts.requireHighValueAck !== false && conf.total > CONFIRM_THRESHOLD && !opts.acknowledgeHighValue) {
     throw new AppError("CONFIRM_AGAIN", `This order is ₹${conf.total}, above ₹${CONFIRM_THRESHOLD}. Confirm the amount with the user before placing.`, {
       details: { total: conf.total, threshold: CONFIRM_THRESHOLD },
       hint: "Tell the user the exact total and ask again. Then call place_order with acknowledgeHighValue=true.",

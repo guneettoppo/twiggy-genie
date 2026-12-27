@@ -143,7 +143,7 @@ The confirmation id is **idempotent per cart**: previewing an unchanged cart twi
 | Allergens (declared + inferred from name) | `evaluateDish`, called by add/preview/place and every menu/search | `CONSTRAINT` error listing each dish and reason; no partial write |
 | Diet (veg / jain / eggetarian / nonveg) | same | same |
 | Closed restaurant | `addToCart`, `previewOrder`, `placeOrder` | `RESTAURANT_CLOSED` |
-| ₹2,000 confirmation | `previewOrder` + `placeOrder` | `CONFIRM_AGAIN` until `acknowledgeHighValue` |
+| ₹2,000 confirmation | `previewOrder` + `placeOrder` (Genie and web checkout) | `CONFIRM_AGAIN` until `acknowledgeHighValue`; raw MCP callers are bound by the confirmation id only |
 | Explicit yes before ordering (Genie) | `runTool` place_order branch + `chat_state` | `CONFIRM_BEFORE_ORDER` |
 | Cart unchanged since preview | SHA-256 cart hash stored on the confirmation | `CART_CHANGED` |
 | Single use, 10-minute TTL | `confirmations` row | `CONFIRMATION_USED` / `CONFIRMATION_EXPIRED` |
